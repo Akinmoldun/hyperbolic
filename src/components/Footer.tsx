@@ -218,18 +218,6 @@ export const Footer: React.FC = () => {
                   {SITE_CONFIG.authorAttribution.name}
                 </a>
               </span>
-              <span className="hidden sm:inline"> · </span>
-              <span className="block sm:inline">
-                <a
-                  href={SITE_CONFIG.authorAttribution.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#594CE9] transition-colors"
-                >
-                  GitHub
-                </a>{" "}
-                · MIT License
-              </span>
             </p>
           </div>
         </div>

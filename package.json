@@ -5,14 +5,16 @@
   "author": "Akinmoladun Damilare <https://github.com/Akinmoldun>",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 3000 #",
+    "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 3000 #",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^26.6.12",
     "framer-motion": "^12.6.2",
+    "lenis": "^1.3.30",
     "lucide-react": "^0.511.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
