@@ -1,0 +1,583 @@
+@import "tailwindcss";
+
+/*
+ * Brand Fonts (locally hosted in /public/fonts)
+ */
+@font-face {
+  font-family: "Acid Grotesk";
+  src: url("/fonts/acid-grotesk-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Acid Grotesk";
+  src: url("/fonts/acid-grotesk-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KH Teka";
+  src: url("/fonts/kh-teka-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KH Teka";
+  src: url("/fonts/kh-teka-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Diatype Mono";
+  src: url("/fonts/diatype-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * Editable Design Tokens — change colors, fonts, or Studio Freight grid tokens here
+ */
+@theme {
+  --font-display: "Acid Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "KH Teka", "Inter", system-ui, sans-serif;
+  --font-mono: "Diatype Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-primary: #594CE9;
+  --color-brand-hover: #4A3DD8;
+  --color-surface-canvas: #FFFFFF;
+  --color-surface-subtle: #F5F5F5;
+  --color-surface-lavender: #F3F2FA;
+  --color-surface-tint: #EAE8FD;
+  --color-ink-primary: #5C5C5C;
+  --color-ink-strong: #2C2C2E;
+  --color-ink-muted: #787880;
+  --color-border-hairline: #E5E5EA;
+}
+
+:root {
+  color-scheme: light;
+  --hb-accent: #594CE9;
+  --hb-bg: #FFFFFF;
+  --hb-surface: #F5F5F5;
+  --hb-surface-alt: #EFEFF3;
+  --hb-grey-dark: #D2D2DC;
+  --hb-lavender: #F3F2FA;
+  --hb-ink: #5C5C5C;
+  --hb-border: #EBEBEB;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Studio Freight 12-column responsive fluid layout system */
+  --layout-columns-count: 4;
+  --layout-columns-gap: 2.05128vw;
+  --layout-margin: 4.10256vw;
+  --layout-width: calc(100vw - (2 * var(--layout-margin)));
+  --layout-column-width: calc(
+    (var(--layout-width) - ((var(--layout-columns-count) - 1) * var(--layout-columns-gap))) /
+      var(--layout-columns-count)
+  );
+}
+
+@media (min-width: 800px) {
+  :root {
+    --layout-columns-count: 12;
+    --layout-columns-gap: 0.55556vw;
+    --layout-margin: 1.66667vw;
+  }
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--hb-bg);
+  color: var(--hb-ink);
+  font-size: 3.33333vw;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 800px) {
+  html {
+    font-size: 1.11111vw;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  margin: 0;
+  background-color: var(--hb-bg);
+  color: var(--hb-ink);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+}
+
+@layer components {
+  .layout-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--layout-columns-count), minmax(0, 1fr));
+    column-gap: var(--layout-columns-gap);
+    padding-inline: var(--layout-margin);
+  }
+}
+
+/* Header smooth glide & nav item pill hover matching exact live Studio Freight styles */
+.hb-header {
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.hb-header.is-hidden {
+  transform: translate3d(0, -100%, 0);
+}
+
+.hb-header-circle {
+  background: var(--hb-border);
+  border-radius: 50%;
+  transition: transform 0.55s var(--ease-out-expo), opacity 0.4s var(--ease-out-expo);
+  transform-origin: center;
+}
+
+.hb-nav-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hb-nav-item::before {
+  content: "";
+  position: absolute;
+  inset: -0.76389vw -2.22222vw -0.76389vw -1.66667vw;
+  background: var(--hb-border);
+  border-radius: 100px;
+  transform: scale(0);
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+.hb-nav-item-icon {
+  width: 1.38889vw;
+  height: 1.38889vw;
+  padding-right: 0.27778vw;
+  position: absolute;
+  left: -0.69444vw;
+  transform: scale(0);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+}
+
+.hb-nav-item a {
+  position: relative;
+  transition: transform 0.4s var(--ease-out-expo), color 0.3s ease;
+}
+
+.hb-nav-item:hover::before {
+  transform: scale(1);
+}
+
+.hb-nav-item:hover .hb-nav-item-icon {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.hb-nav-item:hover a {
+  transform: translateX(0.83333vw);
+}
+
+/* Hero initial split-line glide animation */
+@keyframes hb-line-rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hb-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hb-hero-line {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+  animation: hb-line-rise 0.9s var(--ease-out-expo) forwards;
+}
+
+.hb-hero-fade {
+  opacity: 0;
+  animation: hb-fade-in 0.8s var(--ease-out-expo) forwards;
+}
+
+/* GPU-Composited Hero Wireframe Scroll Curtain Mask */
+.hb-hero-wireframe-curtain {
+  -webkit-mask-image: url("/images/hero-mask-5.png"),
+    linear-gradient(transparent, transparent 50%, #000 0);
+  mask-image: url("/images/hero-mask-5.png"),
+    linear-gradient(transparent, transparent 50%, #000 0);
+  -webkit-mask-position: center top;
+  mask-position: center top;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% auto, 100% 100%;
+  mask-size: 100% auto, 100% 100%;
+  will-change: transform;
+  contain: layout style;
+}
+
+.hb-hero-wireframe-inner {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.hb-wireframe-logo path {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.hb-wireframe-logo.is-visible path:first-child {
+  opacity: 1;
+}
+
+.hb-wireframe-logo.is-visible path:last-child {
+  opacity: 1;
+  transition-delay: 0.16s;
+}
+
+/* Smooth GPU-friendly Accordion Reveal */
+.hb-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s var(--ease-out-expo), opacity 0.35s ease;
+}
+
+.hb-accordion-grid.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.hb-accordion-grid > div {
+  overflow: hidden;
+}
+
+/* Testimonials horizontal accordion smooth flex transition */
+.hb-testimonial-item {
+  position: relative;
+  height: 45.1389vw;
+  width: 5.55556vw;
+  flex: 0 0 5.55556vw;
+  padding: 1.66667vw;
+  border-left: 1px solid var(--hb-border);
+  overflow: hidden;
+  transition: flex-grow 0.65s var(--ease-out-expo), flex-basis 0.65s var(--ease-out-expo),
+    width 0.65s var(--ease-out-expo), border-color 0.3s ease;
+}
+
+.hb-testimonial-item.is-expanded {
+  flex: 1 1 0%;
+  width: auto;
+}
+
+/* Signature Eyebrow Pill (#F5F5F5 resting -> #594CE9 clip-path reveal on hover or active) */
+.hb-eyebrow {
+  background: var(--hb-surface);
+  color: var(--hb-ink);
+  display: inline-block;
+  padding: 0.385em 0.615em;
+  border-radius: 100px;
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 3.33333vw;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transition: color 0.5s var(--ease-out-expo);
+  overflow: hidden;
+}
+
+@media (min-width: 800px) {
+  .hb-eyebrow {
+    font-size: 0.90278vw;
+  }
+}
+
+.hb-eyebrow-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--hb-accent);
+  border-radius: 100px;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.5s var(--ease-out-expo);
+}
+
+.hb-eyebrow.is-active,
+.hb-eyebrow:hover {
+  color: #ffffff;
+}
+
+.hb-eyebrow.is-active .hb-eyebrow-bg,
+.hb-eyebrow:hover .hb-eyebrow-bg {
+  clip-path: inset(0);
+}
+
+/* Dual-Layer Rolling Button */
+.hb-rolling-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 100px;
+  background: var(--hb-accent);
+  color: #ffffff;
+  padding: 0.54em 1em;
+  font-family: var(--font-sans);
+  font-size: 4.10256vw;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 800px) {
+  .hb-rolling-btn {
+    font-size: 1.11111vw;
+  }
+}
+
+.hb-rolling-btn.is-light {
+  background: var(--hb-border);
+  color: var(--hb-ink);
+}
+
+.hb-rolling-btn-bg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: #483cd4;
+  transform: translateY(105%);
+  transition: transform 0.5s var(--ease-out-expo);
+  border-radius: 100px;
+}
+
+.hb-rolling-btn.is-light .hb-rolling-btn-bg {
+  background: var(--hb-accent);
+}
+
+.hb-rolling-btn:hover .hb-rolling-btn-bg,
+.hb-rolling-btn:focus-visible .hb-rolling-btn-bg {
+  transform: translateY(0);
+}
+
+.hb-rolling-btn.is-light:hover,
+.hb-rolling-btn.is-light:focus-visible {
+  color: #ffffff;
+}
+
+.hb-rolling-text-wrap {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: 1.15;
+  z-index: 1;
+}
+
+.hb-rolling-text {
+  display: block;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.hb-rolling-text-clone {
+  position: absolute;
+  inset: 0;
+  transform: translateY(125%);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.hb-rolling-btn:hover .hb-rolling-text-primary,
+.hb-rolling-btn:focus-visible .hb-rolling-text-primary {
+  transform: translateY(-125%);
+}
+
+.hb-rolling-btn:hover .hb-rolling-text-clone,
+.hb-rolling-btn:focus-visible .hb-rolling-text-clone {
+  transform: translateY(0);
+}
+
+/* Marquee animation for Trusted By strip & Investors carousel */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animations-paused .animate-marquee,
+.animations-paused .animate-marquee-slow,
+.animations-paused .gpu-fan-spinning,
+.animations-paused .gpu-led-blinking {
+  animation-play-state: paused !important;
+}
+
+/* Why Hyperbolic GPU Tile Grid: exact live proportion, grayscale inactive -> vibrant purple active */
+.hb-gpu-tile {
+  width: 100%;
+  height: 18.2051vw;
+  position: relative;
+  z-index: 5;
+}
+
+@media (min-width: 800px) {
+  .hb-gpu-tile {
+    width: calc(2 * var(--layout-column-width) + var(--layout-columns-gap));
+    height: 6.59722vw;
+  }
+}
+
+.hb-gpu-tile-inner {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+.hb-gpu-tile:not(.is-active) .hb-gpu-tile-inner img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.hb-gpu-tile.is-active .hb-gpu-tile-inner img {
+  filter: none;
+  opacity: 1;
+}
+
+@keyframes gpu-fan-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes gpu-led-blink {
+  5%,
+  40% {
+    opacity: 0;
+  }
+  60%,
+  95% {
+    opacity: 0.75;
+  }
+}
+
+.gpu-fan-spinning {
+  will-change: transform;
+  animation: gpu-fan-spin 1.5s linear infinite;
+}
+
+.gpu-led-blinking {
+  will-change: opacity;
+  animation: gpu-led-blink 1.5s linear infinite;
+}
+
+/* Footer link hover underline matching live .footer_link::before */
+.hb-footer-link {
+  position: relative;
+}
+
+.hb-footer-link::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--hb-ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.3s var(--ease-out-quad);
+}
+
+.hb-footer-link:hover::before {
+  transform: scaleX(1);
+}
+
+/* Testimonial vertical label rotation on desktop */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Services card left soft gradient matching exact live stylesheet */
+.services-demo-bg {
+  background: linear-gradient(
+    180deg,
+    #eeeef6 0%,
+    #efeff6 12%,
+    #f1f1f6 24%,
+    #f2f2f5 38%,
+    #f3f3f5 50%,
+    #f3f3f4 62%,
+    #f2f2f3 74%,
+    #f2f2f2 84%,
+    #f0f0f0 92%,
+    #eeefee 96%,
+    #ededed 98%,
+    #ebebeb 100%
+  );
+}
